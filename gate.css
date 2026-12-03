@@ -1,11 +1,24 @@
 :root {
   color-scheme: dark; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  color: #fff4e8; background: #101e29;
+  color: #fff4e8;
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
 body.locked { min-height: 100svh; display: grid; place-items: center; padding: 28px 18px; background: radial-gradient(ellipse at 75% 5%, #2b4a5b, #101e29 60%); }
+body:has(> .landscape) { isolation: isolate; }
+body.locked.journal-cover {
+  place-items: center start;
+  padding: 32px clamp(22px, 8vw, 140px);
+  background:
+    linear-gradient(90deg, rgb(5 17 26 / .5), transparent 72%),
+    linear-gradient(0deg, rgb(9 25 36 / .48), transparent 58%),
+    url("./fuji-kawaguchi.jpg") center 43% / cover no-repeat #101e29;
+}
 .gate { width: min(100%, 460px); border: 1px solid #5e707b; border-radius: 10px; background: #132532; box-shadow: 0 30px 100px #07131e; padding: clamp(23px, 7vw, 42px); }
+.journal-cover > .gate { background: rgb(14 31 44 / .94); }
+@media (max-width: 640px) {
+  body.locked.journal-cover { place-items: end center; padding: 22svh 18px 32px; }
+}
 .gate h1 { margin: 5px 0 12px; font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif; font-size: clamp(2rem, 7vw, 2.9rem); letter-spacing: .04em; }
 .gate p { color: #d0dade; line-height: 1.6; margin: 0 0 20px; font-size: .98rem; }
 .gate label { display: block; margin-block: 15px 6px; font-size: .94rem; }
