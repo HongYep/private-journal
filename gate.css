@@ -29,3 +29,35 @@ body.locked.journal-cover {
 .gate :focus-visible { outline: 2px solid #f6c8ab; outline-offset: 3px; }
 .gate p.gate-status { margin: 11px 0 0; color: #ffcfb0; }
 .gate-status:empty { display: none; }
+
+.journal-cover .file-drop-hint {
+  display: block;
+  color: var(--muted, #becbd0);
+  font-size: .875rem;
+  line-height: 1.4;
+}
+.journal-cover .editor-photo-drop {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px dashed var(--line, #6e7e87);
+  border-radius: 5px;
+}
+.journal-cover #import.file-drop-zone {
+  padding: 7px 10px;
+  border: 1px dashed var(--line, #6e7e87);
+  border-radius: 5px;
+  text-decoration: none;
+}
+.journal-cover .backup-drop-status {
+  margin-top: 6px;
+  color: var(--peach, #f0cbb4);
+  font-size: .875rem;
+}
+.journal-cover .backup-drop-status:empty { display: none; }
+.journal-cover .file-drop-zone.is-dragging {
+  outline: 2px solid var(--peach, #f0cbb4);
+  outline-offset: 2px;
+  background: rgb(240 203 180 / .12);
+}

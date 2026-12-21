@@ -1,4 +1,5 @@
 import { decryptJson, deriveKeys, encryptJson } from "./crypto.mjs";
+import { enableFileDrop } from "./file-drop.mjs";
 
 const form = document.getElementById("unlock-form");
 const username = document.getElementById("unlock-user");
@@ -41,7 +42,10 @@ function mount(payload, keys, salt) {
   const url = URL.createObjectURL(new Blob([payload.script], { type: "text/javascript" }));
   script.type = "module";
   script.src = url;
-  script.addEventListener("load", () => URL.revokeObjectURL(url), { once: true });
+  script.addEventListener("load", () => {
+    URL.revokeObjectURL(url);
+    enableFileDrop();
+  }, { once: true });
   script.addEventListener("error", () => {
     URL.revokeObjectURL(url);
     document.querySelector("main").prepend("纪念册载入失败，请重新解锁。");
