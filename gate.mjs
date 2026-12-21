@@ -49,14 +49,28 @@ function mount(payload, keys, salt) {
   document.head.append(script);
 }
 
+async function readSealedJournal() {
+  const embedded = document.getElementById("sealed-journal")?.textContent;
+  if (embedded) return JSON.parse(embedded);
+
+  // Bound the request for older pages that still load the archive separately.
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch("./sealed.json", { cache: "no-store", signal: controller.signal });
+    if (!response.ok) throw new Error("Missing archive");
+    return await response.json();
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   button.disabled = true;
   status.textContent = "正在解锁…";
   try {
-    const response = await fetch("./sealed.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("Missing archive");
-    const sealed = await response.json();
+    const sealed = await readSealedJournal();
     if (sealed.version !== 1) throw new Error("Unsupported archive");
     const keys = await deriveKeys(username.value, password.value, sealed.salt);
     let payload;
@@ -69,8 +83,10 @@ form.addEventListener("submit", async (event) => {
     username.value = "";
     password.value = "";
     mount(payload, keys, sealed.salt);
-  } catch {
-    status.textContent = "加密纪念册暂时无法读取，请稍后重试。";
+  } catch (error) {
+    status.textContent = error.name === "AbortError"
+      ? "加密文件加载超时，请重新打开纪念册后再试。"
+      : "加密纪念册暂时无法读取，请稍后重试。";
   } finally {
     password.value = "";
     button.disabled = false;
