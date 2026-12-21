@@ -30,6 +30,20 @@ body.locked.journal-cover {
 .gate p.gate-status { margin: 11px 0 0; color: #ffcfb0; }
 .gate-status:empty { display: none; }
 
+.journal-cover #diary {
+  background: transparent;
+  text-shadow: 0 1px 5px rgb(6 18 27 / .88);
+}
+.journal-cover #diary :is(.timeline-empty, .entry, .photo-slot) {
+  background: rgb(11 28 40 / .24);
+}
+.journal-cover #diary .photo-slot:hover {
+  background: rgb(11 28 40 / .38);
+}
+.journal-cover #diary .button-primary {
+  text-shadow: none;
+}
+
 .journal-cover .file-drop-hint {
   display: block;
   color: var(--muted, #becbd0);
